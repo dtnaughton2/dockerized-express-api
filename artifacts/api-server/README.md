@@ -10,14 +10,25 @@ The API listens on `http://localhost:8080`. Stop it with `Ctrl+C`; run it in the
 
 ## Endpoints
 
-| Method | Path | Description |
-| --- | --- | --- |
-| `GET` | `/api/healthz` | Health check |
-| `GET` | `/api/items` | List all items |
-| `POST` | `/api/items` | Create an item |
-| `GET` | `/api/items/:id` | Get one item |
-| `PATCH` | `/api/items/:id` | Update an item's name or completion |
-| `DELETE` | `/api/items/:id` | Delete an item |
+| Method   | Path                 | Description                         |
+| -------- | -------------------- | ----------------------------------- |
+| `GET`    | `/api/healthz`       | Health check                        |
+| `GET`    | `/api/customers/:id` | Look up a sample customer by ID     |
+| `GET`    | `/api/items`         | List all items                      |
+| `POST`   | `/api/items`         | Create an item                      |
+| `GET`    | `/api/items/:id`     | Get one item                        |
+| `PATCH`  | `/api/items/:id`     | Update an item's name or completion |
+| `DELETE` | `/api/items/:id`     | Delete an item                      |
+
+Look up a sample customer:
+
+```sh
+curl http://localhost:8080/api/customers/cus_1001
+```
+
+Customer lookups return the customer's `id`, `name`, and `email`. The sample
+customers are defined in memory with stable IDs (`cus_1001`, `cus_1002`, and
+`cus_1003`). An unknown ID returns HTTP 404 with `{"error":"Customer not found"}`.
 
 Create an item:
 
